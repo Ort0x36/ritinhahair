@@ -93,20 +93,20 @@ header.topo{position:sticky;top:0;z-index:30;background:var(--noite);color:var(-
 .marca span{display:grid;min-width:0;line-height:1.1}
 .marca b{font:700 21px/1.05 var(--f-tt);letter-spacing:-.01em}
 .marca small{font-size:15px;color:var(--taupe2);letter-spacing:.03em;white-space:nowrap}
+/* abaixo de 400 px o subtítulo não cabe ao lado do EN | PT (passava por baixo, 364 px no celular do Wendel) */
+@media (max-width:400px){.marca small{display:none}}
+.marca small{overflow:hidden;text-overflow:ellipsis}
 nav.principal{display:flex;gap:4px}
 nav.principal a{padding:12px 12px;border-radius:999px;text-decoration:none;font-size:16px;font-weight:500;min-height:46px;display:inline-flex;align-items:center;white-space:nowrap}
 @media (max-width:1360px){.topo .btn-wa{display:none}}
 @media (max-width:1180px){nav.principal{gap:0}nav.principal a{padding:12px 9px}}
 nav.principal a:hover{background:var(--noite3)}
-.lang{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1.5px solid var(--taupe);flex:none;color:var(--perola);--lang-ativo-txt:var(--noite)}
-.lang button{display:inline-flex;align-items:center;gap:7px;min-height:40px;min-width:44px;padding:0 11px 0 9px;border:0;border-radius:999px;background:transparent;color:inherit;font:700 14px/1 var(--f-tx);letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s}
+.lang{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1.5px solid var(--taupe);flex:none;color:var(--perola)}
+/* só letras (EN | PT): com a logo redonda + nome, bandeiras não cabem no topo do celular (Wendel, 01/12/2026) */
+.lang button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:44px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:inherit;font:700 14px/1 var(--f-tx);letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s}
 .lang button:hover{background:var(--noite3)}
-.lang button[aria-pressed="true"]{background:var(--blush)}
-.lang button[aria-pressed="true"] span{color:var(--lang-ativo-txt)}
-.lang .flag{width:24px;height:16px;border-radius:3px;flex:none;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
-.lang button[aria-pressed="true"] .flag{box-shadow:0 0 0 2px var(--noite)}
+.lang button[aria-pressed="true"]{background:var(--blush);color:var(--noite)}
 .lang button:focus-visible{outline:3px solid var(--blush);outline-offset:2px}
-@media (max-width:400px){.lang button{padding:0 10px}.lang button span{display:none}}
 .topo .btn-wa{min-height:46px;padding:5px 18px 5px 5px;font-size:16px;gap:9px}
 .topo .btn-wa .av-b{width:34px;height:34px;margin-left:0;border-width:1.5px}
 
@@ -564,8 +564,8 @@ body.menu-on .dock,body.menu-on .wa-flut{display:none!important}
    <a href="#onde" data-t="n5">Find me</a>
   </nav>
   <div class="lang" role="group" aria-label="Language / Idioma">
-   <button type="button" data-lang="en" aria-pressed="true" title="English" aria-label="English"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><path d="M0 2.31h30M0 5.38h30M0 8.46h30M0 11.54h30M0 14.62h30M0 17.69h30" stroke="#fff" stroke-width="1.54"/><rect width="13" height="10.77" fill="#3C3B6E"/><g fill="#fff"><circle cx="2.2" cy="2" r=".6"/><circle cx="5.1" cy="2" r=".6"/><circle cx="8" cy="2" r=".6"/><circle cx="10.9" cy="2" r=".6"/><circle cx="3.6" cy="4.2" r=".6"/><circle cx="6.5" cy="4.2" r=".6"/><circle cx="9.4" cy="4.2" r=".6"/><circle cx="2.2" cy="6.4" r=".6"/><circle cx="5.1" cy="6.4" r=".6"/><circle cx="8" cy="6.4" r=".6"/><circle cx="10.9" cy="6.4" r=".6"/><circle cx="3.6" cy="8.6" r=".6"/><circle cx="6.5" cy="8.6" r=".6"/><circle cx="9.4" cy="8.6" r=".6"/></g></svg><span>EN</span></button>
-   <button type="button" data-lang="pt" aria-pressed="false" title="Português" aria-label="Português"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009C3B"/><path d="M15 2.2 27.6 10 15 17.8 2.4 10z" fill="#FFDF00"/><circle cx="15" cy="10" r="4.7" fill="#002776"/><path d="M10.5 9.1c3.1-.7 6.6-.2 9.1 1.6" stroke="#fff" stroke-width="1" fill="none"/></svg><span>PT</span></button>
+   <button type="button" data-lang="en" aria-pressed="true" title="English" aria-label="English">EN</button>
+   <button type="button" data-lang="pt" aria-pressed="false" title="Português" aria-label="Português">PT</button>
   </div>
   <a class="btn btn-wa wal" href="#" data-msg="geral"><img class="av-b" src="img/dono-80.jpg" srcset="img/dono-160.jpg 2x" width="34" height="34" alt=""><span data-t="waNome">Message Ritinha</span></a>
   <button class="menu-bt" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button>
