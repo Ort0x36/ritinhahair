@@ -41,7 +41,8 @@ CORES_MECHA = ["#8E5E4C", "#C9B3B2", "#6B4542", "#A3898A"]
 
 
 def mecha_hero():
-    """Mecha vertical: acima da chapinha lisa e com brilho, abaixo ondulada. O JS mexe nos dois clipPath."""
+    """Mecha vertical do topo em duas camadas (ondulada e lisa). O JS revela a lisa acima da chapinha
+    só com transform (wrapper que desce + miolo que sobe), sem clip-path."""
     W, Hh, n = 160, 600, 11
     lisos, ond = [], []
     for i in range(n):
@@ -52,14 +53,63 @@ def mecha_hero():
             x = x0 + (6 + y / 60) * math.sin(y / 46 + i * .9) + (i - n / 2) * y / 220
             pts.append(f"{x:.1f} {y}")
         ond.append(f'<path d="M{" L".join(pts)}" style="stroke:{CORES_MECHA[i % 4]}"/>')
-    return (f'<svg class="fios" viewBox="0 0 {W} {Hh}" preserveAspectRatio="none" aria-hidden="true">'
-            '<defs><clipPath id="mh-clip-liso"><rect x="-40" y="0" width="240" height="0"/></clipPath>'
-            f'<clipPath id="mh-clip-onda"><rect x="-80" y="0" width="320" height="{Hh}"/></clipPath>'
-            '<linearGradient id="mh-luz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF1F1" stop-opacity="0"/>'
-            '<stop offset=".5" stop-color="#FFF1F1" stop-opacity=".55"/><stop offset="1" stop-color="#FFF1F1" stop-opacity="0"/></linearGradient></defs>'
-            '<g clip-path="url(#mh-clip-onda)" style="fill:none;stroke-width:3" vector-effect="non-scaling-stroke">' + "".join(ond) + '</g>'
-            '<g clip-path="url(#mh-clip-liso)" style="fill:none;stroke-width:3.4">' + "".join(lisos)
-            + f'<rect x="14" y="120" width="140" height="70" style="fill:url(#mh-luz)"/></g></svg>')
+    sv = f'<svg class="fios" viewBox="0 0 {W} {Hh}" preserveAspectRatio="none" aria-hidden="true">'
+    luz = ('<defs><linearGradient id="mh-luz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF1F1" stop-opacity="0"/>'
+           '<stop offset=".5" stop-color="#FFF1F1" stop-opacity=".55"/><stop offset="1" stop-color="#FFF1F1" stop-opacity="0"/></linearGradient></defs>')
+    onda = sv + '<g style="fill:none;stroke-width:3">' + "".join(ond) + '</g></svg>'
+    liso = (sv + luz + '<g style="fill:none;stroke-width:3.4">' + "".join(lisos)
+            + '<rect x="14" y="120" width="140" height="70" style="fill:url(#mh-luz)"/></g></svg>')
+    return (f'<div class="mh-c mh-onda"><div class="mh-i">{onda}</div></div>'
+            f'<div class="mh-c mh-liso"><div class="mh-i">{liso}</div></div>')
+
+
+M101_COR = ["#5E3A2E", "#8A5A45", "#4A2826", "#A8745C", "#6B4542"]
+
+
+def mecha_101():
+    """Assinatura do ofício (seção Progressiva 101): a mecha presa no topo, em três camadas do mesmo
+    tamanho (ondulada, produto, lisa). Viewbox 200x480; raiz em y=18, pontas lisas em y=470."""
+    n = 13
+    onda, creme, liso, luz = [], [], [], []
+    for i in range(n):
+        xt = 74 + i * 4.3
+        xb = 34 + i * 11
+        larg = 4.6 if i % 2 else 5.4
+        cor = M101_COR[i % len(M101_COR)]
+        # liso: curva suave, longa
+        liso.append(f'<path d="M{xt:.1f} 18C{xt:.1f} 150 {xb:.1f} 300 {xb:.1f} 470" style="stroke:{cor};stroke-width:{larg}"/>')
+        # ondulado: encolhe (pontas em 418), abre mais, onda que cresce e frizz nas pontas
+        pts = []
+        xbo = 18 + i * 13.7
+        for k in range(0, 41):
+            u = k / 40
+            y = 18 + u * 400
+            base = xt + (xbo - xt) * (u ** 1.25)
+            amp = 2 + 15 * u
+            x = base + amp * math.sin(u * 7.2 + i * .85) + (2.6 * u * u) * math.sin(u * 61 + i * 2.3)
+            pts.append(f"{x:.1f} {y:.1f}")
+        d = "M" + " L".join(pts)
+        onda.append(f'<path d="{d}" style="stroke:{cor};stroke-width:{larg}"/>')
+        creme.append(f'<path d="{d}" style="stroke:#FFF1E6;stroke-width:2.2"/>')
+    for i in (2, 5, 8, 11):
+        xt = 74 + i * 4.3; xb = 34 + i * 11
+        luz.append(f'<path d="M{xt + 1.2:.1f} 70C{xt + 1.2:.1f} 150 {xb:.1f} 250 {xb:.1f} 300" style="stroke:#F7DCD2;stroke-width:1.6;opacity:.75"/>')
+    sv = '<svg viewBox="0 0 200 480" aria-hidden="true">'
+    g = '<g style="fill:none;stroke-linecap:round;stroke-linejoin:round">'
+    return {
+        "M101_ONDA": sv + g + "".join(onda) + "</g></svg>",
+        "M101_CREME": sv + g + "".join(creme) + "</g></svg>",
+        "M101_LISO": sv + g + "".join(liso) + "".join(luz) + "</g></svg>",
+    }
+
+
+PINCEL = ('<svg viewBox="0 0 120 40" aria-hidden="true">'
+          '<rect x="2" y="15" width="62" height="10" rx="5" style="fill:#1A1414;stroke:#C9B3B2;stroke-width:1.4"/>'
+          '<path d="M62 11h14l4 4v10l-4 4H62z" style="fill:#C9B3B2"/>'
+          '<path d="M80 9h30a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H80z" style="fill:#F4E4DA;stroke:#4A2826;stroke-width:1.4"/>'
+          '<path d="M88 12v16M95 12v16M102 12v16M109 12v16" style="stroke:#B99A90;stroke-width:1.2"/></svg>')
+GOTA_AGUA = ('<svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1C6 9 2 13 2 18a8 8 0 0 0 16 0c0-5-4-9-8-17z" '
+             'style="fill:#BFE3F2;stroke:#5A8FA6;stroke-width:1.4"/><path d="M6.5 18.5a3.5 3.5 0 0 0 3.5 3.5" style="fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round"/></svg>')
 
 
 FERRO = ('<svg viewBox="0 0 28 64" aria-hidden="true">'
@@ -126,9 +176,13 @@ I = {
  "SETA_D": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
  "WA": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>',
  "PIN": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+ "PINCEL": PINCEL,
+ "GOTA_AGUA": GOTA_AGUA,
+ "CAL": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
  "IG": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>',
 }
 I.update(IC)
+I.update(mecha_101())
 t = (HERE / "index.src.html").read_text(encoding="utf-8")
 t = t.replace("{{SITE}}", SITE).replace("{{OG_VER}}", str(OG_VER)).replace("{{ROBOTS}}", '<meta name="robots" content="noindex">' if PREVIEW else "")
 for k, v in I.items():

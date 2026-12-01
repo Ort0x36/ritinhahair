@@ -31,7 +31,7 @@
 :root{
  --noite:#0E0B0B;--noite2:#1A1414;--noite3:#251C1C;--perola:#EDE4E5;--taupe:#A3898A;--taupe2:#C9B3B2;
  --blush:#F0C3C0;--rosa:#FAD9DC;--rosa2:#FDEDEE;--papel:#FFF8F7;--cacau:#4A2826;--cacau2:#6B4542;
- --texto:#3A2321;--suave:#6B5250;--linha:#ECD3D2;--wa:#1FA855;
+ --texto:#3A2321;--suave:#6B5250;--linha:#ECD3D2;--wa:#0F7B3F;--wa-hover:#0B6633;
  --f-tt:"Gabarito",system-ui,sans-serif;--f-tx:"Parkinsans",system-ui,sans-serif;
  --in-fundo:#0E0B0B;--in-cor:#EDE4E5;--in-destaque:#F0C3C0;
  --max:1180px;--hh:76px
@@ -69,9 +69,19 @@ h3{font-size:clamp(22px,2.4vw,27px);line-height:1.15;letter-spacing:-.01em}
 .btn-rosa:hover{background:var(--rosa)}
 .btn-noite{background:var(--noite);color:var(--perola)}
 .btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:var(--wa-hover)}
+.btn .av-b{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff}
+.btn.com-av{padding-left:8px}
+.btn-g{min-height:64px;padding:10px 28px 10px 14px;font-size:18px}
+.btn-g .av-b{width:46px;height:46px;margin-left:0}
+.prova{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;line-height:1.45;color:var(--suave);margin-top:12px}
+.prova b{font-family:var(--f-tt);color:var(--cacau)}
+.prova .est{color:var(--cacau);letter-spacing:.1em}
+.escuro .prova,.hero .prova{color:var(--taupe2)}
+.escuro .prova b,.escuro .prova .est,.hero .prova b,.hero .prova .est{color:var(--blush)}
 .btn-linha{border-color:currentColor;background:transparent}
 .btn-linha:hover{background:rgba(240,195,192,.14)}
-.aviso{font-size:14.5px;color:var(--suave);margin-top:8px}
+.aviso{font-size:15px;color:var(--suave);margin-top:8px}
 .escuro .aviso{color:var(--taupe2)}
 
 /* topo */
@@ -82,14 +92,23 @@ header.topo{position:sticky;top:0;z-index:30;background:var(--noite);color:var(-
 .marca .selo svg{width:100%;height:100%;display:block}
 .marca span{display:grid;min-width:0;line-height:1.1}
 .marca b{font:700 21px/1.05 var(--f-tt);letter-spacing:-.01em}
-.marca small{font-size:13.5px;color:var(--taupe2);letter-spacing:.06em;white-space:nowrap}
+.marca small{font-size:15px;color:var(--taupe2);letter-spacing:.03em;white-space:nowrap}
 nav.principal{display:flex;gap:4px}
-nav.principal a{padding:12px 12px;border-radius:999px;text-decoration:none;font-size:16px;font-weight:500;min-height:46px;display:inline-flex;align-items:center}
+nav.principal a{padding:12px 12px;border-radius:999px;text-decoration:none;font-size:16px;font-weight:500;min-height:46px;display:inline-flex;align-items:center;white-space:nowrap}
+@media (max-width:1360px){.topo .btn-wa{display:none}}
+@media (max-width:1180px){nav.principal{gap:0}nav.principal a{padding:12px 9px}}
 nav.principal a:hover{background:var(--noite3)}
-.idioma{display:flex;border:2px solid var(--taupe);border-radius:12px;overflow:hidden;flex:none;height:46px}
-.idioma button{background:transparent;border:0;padding:0 11px;font:600 14.5px var(--f-tx);letter-spacing:.06em;cursor:pointer;min-width:44px;color:var(--taupe2)}
-.idioma button[aria-pressed="true"]{background:var(--blush);color:var(--noite)}
-.topo .btn-wa{min-height:46px;padding:8px 18px;font-size:16px}
+.lang{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1.5px solid var(--taupe);flex:none;color:var(--perola);--lang-ativo-txt:var(--noite)}
+.lang button{display:inline-flex;align-items:center;gap:7px;min-height:40px;min-width:44px;padding:0 11px 0 9px;border:0;border-radius:999px;background:transparent;color:inherit;font:700 14px/1 var(--f-tx);letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s}
+.lang button:hover{background:var(--noite3)}
+.lang button[aria-pressed="true"]{background:var(--blush)}
+.lang button[aria-pressed="true"] span{color:var(--lang-ativo-txt)}
+.lang .flag{width:24px;height:16px;border-radius:3px;flex:none;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.lang button[aria-pressed="true"] .flag{box-shadow:0 0 0 2px var(--noite)}
+.lang button:focus-visible{outline:3px solid var(--blush);outline-offset:2px}
+@media (max-width:400px){.lang button{padding:0 10px}.lang button span{display:none}}
+.topo .btn-wa{min-height:46px;padding:5px 18px 5px 5px;font-size:16px;gap:9px}
+.topo .btn-wa .av-b{width:34px;height:34px;margin-left:0;border-width:1.5px}
 
 /* menu do celular (modelo _ferramentas/modelo-site/assets-src/menu-celular.html) */
 section[id],main[id]{scroll-margin-top:calc(var(--hh,76px) - 1px)}
@@ -108,7 +127,7 @@ section[id],main[id]{scroll-margin-top:calc(var(--hh,76px) - 1px)}
 .menu .btn{width:100%;margin-top:22px}
 html.menu-on,body.menu-on{overflow:hidden}
 body.menu-on header{position:fixed;left:0;right:0;top:0}
-body.menu-on .mbar,body.menu-on .wa-flut,body.menu-on .fala{display:none!important}
+body.menu-on .dock,body.menu-on .wa-flut,body.menu-on .toast{display:none!important}
 @media (max-width:980px){ nav.principal{display:none} .menu-bt{display:inline-flex} .topo .btn-wa{display:none} }
 
 /* abertura com a marca (modelo _ferramentas/modelo-site/assets-src/abertura-marca.html) */
@@ -154,7 +173,8 @@ body.menu-on .mbar,body.menu-on .wa-flut,body.menu-on .fala{display:none!importa
 .pilula .ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* brilho espelhado passando no cabelo */
 .brilho{position:relative;overflow:hidden}
-.brilho::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,244,244,.32) 50%,transparent 58%);transform:translateX(-60%);animation:brilho 5.5s 1.2s ease-in-out infinite;pointer-events:none}
+.brilho::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,244,244,.32) 50%,transparent 58%);transform:translateX(-60%);pointer-events:none}
+.brilho.vis::after{animation:brilho 4.5s .6s ease-in-out 2}
 @keyframes brilho{0%{transform:translateX(-60%)}45%,100%{transform:translateX(60%)}}
 
 /* HERO */
@@ -175,20 +195,24 @@ body.menu-on .mbar,body.menu-on .wa-flut,body.menu-on .fala{display:none!importa
 @keyframes gira{to{transform:rotate(360deg)}}
 .mecha-hero{width:92px;height:clamp(380px,52vw,560px);position:relative}
 .mecha-hero svg.fios{width:100%;height:100%;display:block}
+.mh-c,.mh-i{position:absolute;inset:0}
+.mh-c{overflow:hidden}
+.mh-liso{transform:translateY(-100%)}.mh-liso>.mh-i{transform:translateY(100%)}
 .mecha-hero .ferro{position:absolute;left:-10px;top:0;width:150px;height:40px;transform:translateY(var(--fy,0px));transition:transform .12s linear}
 .mecha-hero .ferro svg{width:100%;height:100%}
-.mecha-hero small{position:absolute;left:-4px;right:-4px;bottom:-30px;text-align:center;font-size:13px;color:var(--taupe2);letter-spacing:.06em}
 
 /* fio que alisa entre seções */
 .fio{position:relative;height:46px;overflow:hidden;pointer-events:none}
 .fio .ondas,.fio .lisos{position:absolute;inset:0}
 .fio svg{width:100%;height:100%;display:block}
-.fio .lisos{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.5,0,.2,1)}
-.fio .ondas{clip-path:inset(0 0 0 0);transition:clip-path 1.6s cubic-bezier(.5,0,.2,1)}
-.fio.vis .lisos{clip-path:inset(0 0 0 0)}
-.fio.vis .ondas{clip-path:inset(0 0 0 100%)}
-.fio .fe{position:absolute;top:-4px;left:-30px;width:24px;height:54px;transition:left 1.6s cubic-bezier(.5,0,.2,1)}
-.fio.vis .fe{left:calc(100% + 30px)}
+.fio .ondas,.fio .lisos,.fio .ondas>svg,.fio .lisos>svg,.fio .fe-t{transition:transform 1.6s cubic-bezier(.5,0,.2,1)}
+.fio .ondas,.fio .lisos{overflow:hidden}
+.fio .lisos{transform:translateX(-100%)}.fio .lisos>svg{transform:translateX(100%)}
+.fio.vis .lisos,.fio.vis .lisos>svg{transform:none}
+.fio.vis .ondas{transform:translateX(100%)}.fio.vis .ondas>svg{transform:translateX(-100%)}
+.fio .fe-t{position:absolute;inset:0;transform:translateX(-100%)}
+.fio.vis .fe-t{transform:none}
+.fio .fe{position:absolute;top:-4px;right:-12px;width:24px;height:54px}
 
 /* AS TRÊS COISAS */
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
@@ -201,7 +225,7 @@ body.menu-on .mbar,body.menu-on .wa-flut,body.menu-on .fala{display:none!importa
 .fala-dela .av{width:64px;height:64px;border-radius:50%;overflow:hidden;flex:none}
 .fala-dela .av img{width:100%;height:100%;object-fit:cover}
 .fala-dela p{font:600 clamp(18px,2vw,22px)/1.3 var(--f-tt);min-width:0}
-.fala-dela small{display:block;font:400 14.5px var(--f-tx);color:var(--taupe2);margin-top:3px}
+.fala-dela small{display:block;font:400 15px var(--f-tx);color:var(--taupe2);margin-top:3px}
 
 /* DIAGNÓSTICO */
 #diagnostico{background:var(--rosa)}
@@ -211,8 +235,9 @@ body.menu-on .mbar,body.menu-on .wa-flut,body.menu-on .fala{display:none!importa
 .prog .trilho{position:relative;flex:1;height:44px;min-width:0}
 .prog .trilho .o,.prog .trilho .l{position:absolute;left:0;right:0;top:15px;height:14px}
 .prog .trilho .o svg{width:100%;height:100%;display:block}
-.prog .trilho .l{right:auto;width:0;overflow:hidden;background:repeating-linear-gradient(180deg,#6B4542 0 2px,#3B2724 2px 3.5px);border-radius:3px;transition:width .5s cubic-bezier(.4,0,.2,1)}
-.prog .trilho .fe{position:absolute;top:0;left:0;width:20px;height:44px;margin-left:-10px;transition:left .5s cubic-bezier(.4,0,.2,1)}
+.prog .trilho .l{background:repeating-linear-gradient(180deg,#6B4542 0 2px,#3B2724 2px 3.5px);border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.prog .trilho .fe-t{position:absolute;inset:0;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.prog .trilho .fe{position:absolute;top:0;left:0;width:20px;height:44px;margin-left:-10px}
 .prog b{font:700 16px var(--f-tt);color:var(--cacau);white-space:nowrap}
 fieldset{border:0;min-width:0}
 legend{font:700 clamp(23px,2.6vw,30px)/1.15 var(--f-tt);letter-spacing:-.01em;color:var(--noite);margin-bottom:6px;padding:0}
@@ -223,7 +248,7 @@ legend{font:700 clamp(23px,2.6vw,30px)/1.15 var(--f-tt);letter-spacing:-.01em;co
 .op>span{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;min-height:68px;padding:10px 14px;border-radius:18px;border:2px solid var(--linha);background:var(--papel);transition:border-color .2s,background .2s,transform .2s}
 .op>span svg{width:44px;height:44px}
 .op>span b{display:block;font-weight:600;font-size:17px;line-height:1.25;color:var(--noite)}
-.op>span small{display:block;font-size:14.5px;line-height:1.3;color:var(--suave)}
+.op>span small{display:block;font-size:15px;line-height:1.3;color:var(--suave)}
 .op:hover>span{transform:translateY(-2px)}
 .op input:checked+span{border-color:var(--cacau);background:var(--rosa2)}
 .op input:focus-visible+span{outline:3px solid var(--cacau);outline-offset:2px}
@@ -231,19 +256,19 @@ legend{font:700 clamp(23px,2.6vw,30px)/1.15 var(--f-tt);letter-spacing:-.01em;co
 .nav-diag .btn{min-height:50px}
 .bt-volta{background:transparent;border:2px solid var(--linha);color:var(--cacau)}
 .espelho{position:sticky;top:calc(var(--hh) + 18px);background:var(--noite);color:var(--perola);border-radius:999px 999px 30px 30px;padding:46px 22px 26px;border:2px solid var(--taupe);outline:1px solid var(--taupe);outline-offset:-9px;text-align:center;min-width:0}
-.espelho .k{font:600 13.5px var(--f-tx);letter-spacing:.14em;text-transform:uppercase;color:var(--blush)}
+.espelho .k{font:600 15px var(--f-tx);letter-spacing:.12em;text-transform:uppercase;color:var(--blush)}
 .mechas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px auto 0;max-width:300px}
 .mechas figure{display:grid;gap:4px;justify-items:center;min-width:0}
 .mechas svg{width:100%;max-width:130px;height:auto;aspect-ratio:120/300}
 .mechas svg path{transition:d .6s ease}
-.mechas figcaption{font-size:14.5px;color:var(--taupe2)}
+.mechas figcaption{font-size:15px;color:var(--taupe2)}
 .espelho .resumo{margin-top:14px;font-size:15.5px;color:var(--taupe2);line-height:1.45;min-height:44px}
 .resultado{display:grid;gap:14px}
-.resultado .tag{justify-self:start;background:var(--noite);color:var(--blush);border-radius:999px;padding:7px 14px;font:600 13.5px var(--f-tx);letter-spacing:.12em;text-transform:uppercase}
+.resultado .tag{justify-self:start;background:var(--noite);color:var(--blush);border-radius:999px;padding:7px 14px;font:600 14.5px var(--f-tx);letter-spacing:.1em;text-transform:uppercase}
 .resultado h3{font-size:clamp(28px,3.2vw,38px);color:var(--noite)}
 .res-num{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .res-num div{background:var(--rosa2);border-radius:16px;padding:12px 14px;min-width:0}
-.res-num small{display:block;font-size:14px;color:var(--suave)}
+.res-num small{display:block;font-size:15px;color:var(--suave)}
 .res-num b{font:700 24px var(--f-tt);color:var(--cacau)}
 .res-notas{list-style:none;display:grid;gap:8px}
 .res-notas li{position:relative;padding-left:22px;color:var(--texto);font-size:17px}
@@ -264,10 +289,33 @@ legend{font:700 clamp(23px,2.6vw,30px)/1.15 var(--f-tt);letter-spacing:-.01em;co
 .serv .acoes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .serv .acoes .btn{min-height:48px;padding:10px 18px;font-size:16px}
 .fonte{font-size:15px;color:var(--taupe2);margin-top:18px}
-.cem{margin-top:clamp(36px,5vw,60px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,50px);align-items:center}
-.cem .ft{border-radius:30px 30px 999px 999px;overflow:hidden;aspect-ratio:4/5;position:relative;max-width:420px}
-.cem .ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.passos-prog{list-style:none;counter-reset:p;display:grid;gap:14px;margin-top:18px}
+/* PROGRESSIVA 101: assinatura do ofício. A mecha presa passa pela cadeira conforme a rolagem:
+   água, produto mecha por mecha, chapinha alisando placa por placa, brilho de espelho. Só transform e opacity. */
+.cem{margin-top:clamp(44px,6vw,72px)}
+.cem-cab{max-width:760px;margin-bottom:clamp(22px,3vw,36px)}
+.cem-corpo{display:grid;grid-template-columns:clamp(220px,24vw,270px) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:start}
+.m101{position:sticky;top:calc(var(--hh) + 28px)}
+.m101-p{position:relative;border-radius:999px;padding:9px;border:2px solid var(--taupe)}
+.m101-p::before{content:"";position:absolute;inset:4px;border-radius:999px;border:1px solid var(--taupe);pointer-events:none}
+.m101-in{position:relative;aspect-ratio:200/480;border-radius:999px;overflow:hidden;background:var(--rosa)}
+.m1c,.m1i{position:absolute;inset:0}
+.m1c{overflow:hidden}
+.m1i svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.m1-liso{transform:translateY(-100%)}.m1-liso>.m1i{transform:translateY(100%)}
+.m1-creme{transform:translateY(-100%);opacity:.7}.m1-creme>.m1i{transform:translateY(100%)}
+.m1-presa{position:absolute;left:34%;right:34%;top:2.2%;height:3.4%;border-radius:999px;background:var(--noite);border:2px solid var(--taupe2)}
+.m1-ferro{position:absolute;left:-2%;width:104%;top:0;height:auto;aspect-ratio:150/40;opacity:0;transition:opacity .25s;will-change:transform}
+.m1-pincel{position:absolute;left:4%;width:80%;top:0;aspect-ratio:120/40;opacity:0;transition:opacity .25s;will-change:transform}
+.m1-ferro svg,.m1-pincel svg{width:100%;height:100%;display:block}
+.m1-gota{position:absolute;top:0;left:var(--gx);width:9%;aspect-ratio:20/28;opacity:0;will-change:transform}
+.m1-gota svg{width:100%;height:100%;display:block}
+.m1-luz{position:absolute;left:-10%;right:-10%;top:0;height:18%;background:linear-gradient(180deg,transparent,rgba(255,246,244,.75) 50%,transparent);opacity:0;will-change:transform}
+.passos-prog li{cursor:pointer;padding:12px 14px;margin:0 -14px;border-radius:20px;transition:background .3s}
+.passos-prog li::before{transition:background .3s,color .3s,transform .3s}
+.passos-prog li.ativo{background:var(--noite3)}
+.passos-prog li.ativo::before{background:var(--blush);color:var(--noite);transform:scale(1.08)}
+.passos-prog li.ativo b{color:var(--blush)}
+.passos-prog{list-style:none;counter-reset:p;display:grid;gap:clamp(10px,3vw,26px);padding:clamp(0px,4vw,40px) 0}
 .passos-prog li{counter-increment:p;display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start;color:var(--taupe2);font-size:17px}
 .passos-prog li::before{content:counter(p);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--blush);color:var(--blush);font:700 17px var(--f-tt)}
 .passos-prog b{color:var(--perola);display:block}
@@ -291,7 +339,7 @@ details.faq p{padding:0 0 18px;color:var(--taupe2);font-size:17px}
 .cmp .alca{position:absolute;top:50%;left:var(--x);width:54px;height:124px;margin:-62px 0 0 -27px;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
 .cmp .alca svg{width:100%;height:100%}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.cmp .rot{position:absolute;bottom:18px;padding:6px 12px;border-radius:999px;background:rgba(14,11,11,.78);color:var(--perola);font-size:14.5px;font-weight:600;pointer-events:none}
+.cmp .rot{position:absolute;bottom:18px;padding:6px 12px;border-radius:999px;background:rgba(14,11,11,.78);color:var(--perola);font-size:15px;font-weight:600;pointer-events:none}
 .cmp .rot.a{right:16px}.cmp .rot.d{left:16px}
 .ad .legenda{font-size:15px;color:var(--suave);margin-top:12px}
 
@@ -324,7 +372,7 @@ details.faq p{padding:0 0 18px;color:var(--taupe2);font-size:17px}
 .marcos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .marcos div{border:1px solid #3A2D2D;border-radius:20px;padding:14px;min-width:0}
 .marcos b{display:block;font:800 clamp(28px,3vw,36px)/1 var(--f-tt);color:var(--perola)}
-.marcos small{display:block;font-size:14.5px;color:var(--taupe2);margin-top:6px;line-height:1.35}
+.marcos small{display:block;font-size:15px;color:var(--taupe2);margin-top:6px;line-height:1.35}
 
 /* AVALIAÇÕES */
 .nota{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:26px}
@@ -367,20 +415,68 @@ details.faq p{padding:0 0 18px;color:var(--taupe2);font-size:17px}
 .fecho .selo-g{width:140px;height:140px}
 .fecho h2{max-width:16ch}
 .fecho .lead{color:var(--cacau2);margin-inline:auto}
+.fecho .prova{justify-content:center;color:var(--cacau2)}
 
-/* rodapé */
-footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;font-size:16px}
-.rodape .wrap{display:flex;flex-wrap:wrap;gap:18px 30px;justify-content:space-between;align-items:center}
-.rodape a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--perola)}
-.rodape a:hover{color:var(--blush)}
-.rodape .prev{width:100%;font-size:14.5px;color:#8E7A79;border-top:1px solid #2A2121;padding-top:16px}
+.faq-fim{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
+.faq-fim p{font:600 19px/1.3 var(--f-tt);color:var(--perola)}
+.mapa-res{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;padding:24px;text-align:center;color:var(--taupe2);background:radial-gradient(circle at 50% 38%,#33262A,var(--noite3) 70%)}
+.mapa-res b{font:700 22px/1.2 var(--f-tt);color:var(--perola)}
+.mapa-res .mapa-pin{width:56px;height:56px;border-radius:50%;background:var(--blush);color:var(--noite);display:grid;place-items:center}
+.mapa-res .mapa-pin svg{width:28px;height:28px}
+.mapa-res .btn{margin-top:8px;color:var(--perola)}
+.mapa iframe{z-index:1}
+/* toque e hover */
+.depo,.serv .preco b,.marcos div,.fieis div,.coisa .ft img{transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.depo:hover{transform:translateY(-5px)}
+.serv:hover .preco b{transform:translateY(-3px) scale(1.04)}
+.marcos div:hover,.fieis div:hover{transform:translateY(-3px)}
+.coisa:hover .ft img{transform:scale(1.05)}
+.espelho .resumo.pulsa{animation:pulsa .45s ease-out}
+@keyframes pulsa{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* rodapé (última linha: modelo rodape-credito.html) */
+footer.rodape{background:var(--noite);color:var(--taupe2);padding:48px 0 calc(36px + env(safe-area-inset-bottom));font-size:16px;line-height:1.5}
+.rod-topo{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.rod-marca{display:flex;align-items:center;gap:12px;margin-right:auto;color:var(--perola)}
+.rod-marca .selo{width:56px;height:56px;flex:none}
+.rod-marca .selo svg{width:100%;height:100%;display:block}
+.rod-marca b{display:block;font:700 20px/1.1 var(--f-tt)}
+.rod-marca small{display:block;font-size:15px;color:var(--taupe2)}
+.rod-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.rodape a{color:var(--perola)}
+.rod-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:600}
+.rod-links a svg{width:20px;height:20px;flex:none}
+.rod-links a:hover{color:var(--blush)}
+.rodape .prev{margin-top:26px;font-size:15px;color:var(--taupe2);max-width:70ch}
+.rod-fim{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-top:20px;padding-top:20px;border-top:1px solid #3A2D2D;font-size:15px;line-height:1.5}
+.rod-fim p{margin:0}
+.rod-fim a{color:var(--perola);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 0;margin:-10px 0}
+.rod-fim a:hover{color:var(--blush)}
+@media (max-width:700px){.rod-fim{flex-direction:column;align-items:flex-start;gap:6px}.rod-topo{flex-direction:column;align-items:flex-start}}
 
-/* WhatsApp flutuante, barra do celular, toast */
-.wa-flut{position:fixed;right:22px;bottom:22px;z-index:45;width:62px;height:62px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);transform:scale(0);transition:transform .4s cubic-bezier(.2,.9,.3,1.4)}
-.wa-flut.on{transform:scale(1)}
-.wa-flut svg{width:32px;height:32px}
-.mbar{display:none}
-.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:var(--noite);color:var(--perola);padding:14px 18px;border-radius:14px;font-size:15.5px;max-width:min(92vw,460px);text-align:center;transition:.25s;border:1px solid var(--taupe)}
+/* WhatsApp que leva ao clique (modelo _ferramentas/modelo-site/assets-src/whatsapp-cta.html) */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--noite);border-top:1px solid #3A2D2D;transform:translateY(110%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1),visibility 0s .35s}
+.dock.on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.dock a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:16px;font:700 16px/1.15 var(--f-tx);text-decoration:none;text-align:left;min-width:0}
+.dock a svg{width:22px;height:22px;flex:none}
+.dock .dock-2{border:2px solid var(--taupe);color:var(--perola);padding:0 8px}
+.dock .dock-wa{position:relative;overflow:hidden;background:var(--wa);color:#fff;padding:0 10px 0 6px;justify-content:flex-start}
+.dock-av{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff}
+.dock-wa>span{min-width:0}
+.dock-wa .dock-rot{display:block;transition:opacity .2s}
+.dock-wa small{display:block;font-weight:500;font-size:14px;line-height:1.2;margin-top:2px}
+.dock-wa.troca .dock-rot{opacity:0}
+.dock-wa.brilho2::after,.wa-flut.brilho2::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:waBrilho 1.1s .2s ease-out 1}
+@keyframes waBrilho{to{transform:translateX(100%)}}
+.wa-flut{position:fixed;right:24px;bottom:24px;z-index:25;display:none;align-items:center;gap:12px;min-height:60px;padding:6px 22px 6px 6px;border-radius:999px;background:var(--wa);color:#fff;font:700 17px/1.1 var(--f-tx);text-decoration:none;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.28);transform:translateY(140%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1),visibility 0s .35s,background .2s}
+.wa-flut.on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.9,.3,1),background .2s}
+.wa-flut:hover{background:var(--wa-hover)}
+.wa-flut .dock-av{width:48px;height:48px}
+.wa-flut .dock-rot{transition:opacity .2s}
+.wa-flut.troca .dock-rot{opacity:0}
+.wa-flut small{display:block;font-weight:500;font-size:14px;margin-top:3px}
+@media (min-width:900px){.dock{display:none}.wa-flut{display:inline-flex}}
+body.menu-on .dock,body.menu-on .wa-flut{display:none!important}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:var(--noite);color:var(--perola);padding:14px 18px;border-radius:14px;font-size:15.5px;width:max-content;max-width:min(92vw,460px);text-align:center;transition:.25s;border:1px solid var(--taupe)}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
 @media (max-width:980px){
@@ -391,7 +487,10 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
  .espelho{padding:30px 14px 14px}
  .espelho .mechas svg{max-width:66px}
  .espelho .resumo{margin-top:8px;min-height:0;font-size:15px}
- .ad,.sobre,.onde,.cem{grid-template-columns:minmax(0,1fr)}
+ .ad,.sobre,.onde{grid-template-columns:minmax(0,1fr)}
+ .cem-corpo{grid-template-columns:clamp(100px,30vw,190px) minmax(0,1fr);gap:14px}
+ .passos-prog{gap:0;padding:4px 0 16vh}
+ .passos-prog li{padding:16px 12px;margin:0;min-height:22vh}
  .fotos-sobre{min-height:0;height:clamp(420px,110vw,560px);max-width:520px}
  .tres{grid-template-columns:minmax(0,1fr);max-width:560px}
  .coisa{grid-template-columns:150px minmax(0,1fr);align-items:center;gap:6px 18px}
@@ -404,7 +503,7 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
  .topo .wrap{min-height:70px;gap:10px}
  .marca .selo{width:46px;height:46px}
  .marca b{font-size:19px}
- .marca small{font-size:12.5px;letter-spacing:.03em}
+ .marca small{font-size:14px;letter-spacing:.01em}
  .btn{white-space:normal;width:100%}
  .ctas{display:grid;grid-template-columns:minmax(0,1fr)}
  .hero-vis{grid-template-columns:minmax(0,1fr) 70px;gap:8px}
@@ -421,16 +520,17 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
  .marcos div{display:flex;gap:14px;align-items:center}
  .marcos small{margin-top:0}
  .nav-diag .btn{width:auto;flex:1}
- .wa-flut{display:none}
- .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
- .mbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--noite);border-top:2px solid var(--taupe)}
- .mbar .btn{min-height:50px;font-size:15.5px;padding:6px 10px;gap:8px}
- footer.rodape{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 @media (max-width:300px){ .marca>span{display:none} }
+@media (max-width:359px){ .olho-lugar{display:none} }
+@media (max-width:420px){
+ .dock{grid-template-columns:98px minmax(0,1fr)}
+ .dock .dock-2{flex-direction:column;gap:2px;font-size:14px;font-weight:600;text-align:center;padding:4px 2px}
+}
+@media (max-width:340px){ .dock-wa small{display:none} .marca .selo{width:42px;height:42px} .topo .wrap{gap:8px} }
 @media (max-width:360px){
  .marca small{display:none}
- .mbar .btn{font-size:14.5px}
  .coisa{grid-template-columns:minmax(0,1fr)}
  .coisa .ft{grid-row:auto;max-width:220px}
 }
@@ -439,7 +539,9 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
  *,*::before,*::after{animation:none!important;transition:none!important}
  .js [data-rv]{opacity:1;transform:none}
  .js .hero h1 .w{opacity:1;transform:none}
- .fio .lisos{clip-path:none}.fio .ondas{display:none}.fio .fe{display:none}
+ .fio .lisos,.fio .lisos>svg{transform:none}.fio .ondas,.fio .fe{display:none}
+ .m1-liso,.m1-liso>.m1i{transform:none}.m1-creme,.m1-onda,.m1-gota,.m1-pincel,.m1-ferro,.m1-luz{display:none}
+ .dock,.wa-flut{transition:none}
 }
 </style>
 </head>
@@ -461,8 +563,11 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
    <a href="#ritinha" data-t="n4">About Rita</a>
    <a href="#onde" data-t="n5">Find me</a>
   </nav>
-  <div class="idioma" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button></div>
-  <a class="btn btn-wa wal" href="#" data-msg="geral">{{WA}}WhatsApp</a>
+  <div class="lang" role="group" aria-label="Language / Idioma">
+   <button type="button" data-lang="en" aria-pressed="true" title="English" aria-label="English"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><path d="M0 2.31h30M0 5.38h30M0 8.46h30M0 11.54h30M0 14.62h30M0 17.69h30" stroke="#fff" stroke-width="1.54"/><rect width="13" height="10.77" fill="#3C3B6E"/><g fill="#fff"><circle cx="2.2" cy="2" r=".6"/><circle cx="5.1" cy="2" r=".6"/><circle cx="8" cy="2" r=".6"/><circle cx="10.9" cy="2" r=".6"/><circle cx="3.6" cy="4.2" r=".6"/><circle cx="6.5" cy="4.2" r=".6"/><circle cx="9.4" cy="4.2" r=".6"/><circle cx="2.2" cy="6.4" r=".6"/><circle cx="5.1" cy="6.4" r=".6"/><circle cx="8" cy="6.4" r=".6"/><circle cx="10.9" cy="6.4" r=".6"/><circle cx="3.6" cy="8.6" r=".6"/><circle cx="6.5" cy="8.6" r=".6"/><circle cx="9.4" cy="8.6" r=".6"/></g></svg><span>EN</span></button>
+   <button type="button" data-lang="pt" aria-pressed="false" title="Português" aria-label="Português"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009C3B"/><path d="M15 2.2 27.6 10 15 17.8 2.4 10z" fill="#FFDF00"/><circle cx="15" cy="10" r="4.7" fill="#002776"/><path d="M10.5 9.1c3.1-.7 6.6-.2 9.1 1.6" stroke="#fff" stroke-width="1" fill="none"/></svg><span>PT</span></button>
+  </div>
+  <a class="btn btn-wa wal" href="#" data-msg="geral"><img class="av-b" src="img/dono-80.jpg" srcset="img/dono-160.jpg 2x" width="34" height="34" alt=""><span data-t="waNome">Message Ritinha</span></a>
   <button class="menu-bt" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button>
  </div>
 </header>
@@ -483,12 +588,12 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
 <section class="hero" id="inicio">
  <div class="wrap">
   <div>
-   <p class="olho" data-t="h0">Brazilian straightening · Dame St, Dublin 2</p>
+   <p class="olho"><span><span data-t="h0">Brazilian straightening</span><span class="olho-lugar"> · Dame St, Dublin 2</span></span></p>
    <h1 data-th="h1"><span class="w">Smooth,</span> <span class="w">shiny</span> <span class="w">hair,</span> <span class="w">by</span> <span class="w"><em>Ritinha's</em></span> <span class="w"><em>hands.</em></span></h1>
    <p class="lead" data-t="h2">Progressiva, hair botox, cronograma capilar and colour, by Rita de Cássia. Her clients call her Ritinha Mãos de Chapinha: Ritinha, the flat-iron hands. Tell me about your hair and I'll show you where to start.</p>
    <div class="ctas">
     <a class="btn btn-rosa" href="#diagnostico" data-track="hero_diag">{{GOTA}}<span data-t="h3">Check my hair</span></a>
-    <a class="btn btn-linha wal" href="#" data-msg="geral">{{WA}}<span data-t="h4">Message on WhatsApp</span></a>
+    <a class="btn btn-wa com-av wal" href="#" data-msg="geral"><img class="av-b" src="img/dono-80.jpg" srcset="img/dono-160.jpg 2x" width="38" height="38" alt=""><span data-t="h4">Message Ritinha</span></a>
    </div>
    <div class="selos">
     <span><b>5.0</b><span data-t="h5">118 reviews on Fresha</span></span>
@@ -503,7 +608,7 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
  </div>
 </section>
 
-<section class="sec rosa" id="metodo">
+<section class="sec rosa" id="metodo" data-dock="geral">
  <div class="wrap">
   <div class="cab">
    <p class="olho" data-rv data-t="m0">Método Alisamento Perfeito</p>
@@ -519,9 +624,9 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
  </div>
 </section>
 
-<div class="fio escuro" aria-hidden="true"><div class="ondas">{{ONDAS_FIO}}</div><div class="lisos">{{LISOS_FIO}}</div><div class="fe">{{FERRO}}</div></div>
+<div class="fio escuro" aria-hidden="true"><div class="ondas">{{ONDAS_FIO}}</div><div class="lisos">{{LISOS_FIO}}</div><div class="fe-t"><div class="fe">{{FERRO}}</div></div></div>
 
-<section class="sec" id="diagnostico">
+<section class="sec" id="diagnostico" data-dock="diag">
  <div class="wrap">
   <div class="cab">
    <p class="olho" data-rv data-t="d0">Hair check</p>
@@ -530,7 +635,7 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
   </div>
   <div class="diag">
    <form class="form-diag" id="form-diag" novalidate>
-    <div class="prog" aria-hidden="true"><div class="trilho"><div class="o">{{ONDAS_PROG}}</div><div class="l"></div><div class="fe">{{FERRO}}</div></div><b id="prog-n">1 / 5</b></div>
+    <div class="prog" aria-hidden="true"><div class="trilho"><div class="o">{{ONDAS_PROG}}</div><div class="l"></div><div class="fe-t"><div class="fe">{{FERRO}}</div></div></div><b id="prog-n">1 / 5</b></div>
 
     <fieldset class="passo" data-passo="1">
      <legend data-t="q1">How is your hair today?</legend>
@@ -598,6 +703,7 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
       <a class="btn btn-noite" href="https://www.fresha.com/book-now/ritinha-maos-de-chapinha-x6zvojm4/services?lid=2964828&amp;eid=5240010&amp;share=true&amp;pId=2865938" target="_blank" rel="noopener" data-track="fresha_diag"><span data-t="r4">Book on Fresha</span></a>
       <button class="btn bt-volta" type="button" id="r-again"><span data-t="r5">Start again</span></button>
      </div>
+     <p class="prova"><span class="est" aria-hidden="true">★★★★★</span><span data-t="pv1">Clients have stayed with her for 5, 6 and 7 years, as they write on Fresha.</span></p>
      <p class="aviso" data-t="prev">Preview: this button will open Ritinha's WhatsApp once the site is live.</p>
     </div>
 
@@ -618,7 +724,7 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
  </div>
 </section>
 
-<section class="sec escuro" id="servicos">
+<section class="sec escuro" id="servicos" data-dock="horario">
  <div class="wrap">
   <div class="cab">
    <p class="olho" data-rv data-t="s0">Services and prices</p>
@@ -629,16 +735,28 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
    <article class="serv" data-rv><div><h3 data-t="s3">Progressiva</h3><p class="pt" data-t="s3b">Brazilian straightening</p></div><div class="preco"><b>€180</b><small data-t="s3t">2h 45min</small></div><p data-t="s3d">A smooth, elegant finish that lasts. For anyone who wants discipline and hair that's easy to handle every day.</p><div class="acoes"><a class="btn btn-rosa" href="https://www.fresha.com/book-now/ritinha-maos-de-chapinha-x6zvojm4/services?lid=2964828&amp;eid=5240010&amp;share=true&amp;pId=2865938" target="_blank" rel="noopener" data-track="fresha_prog"><span data-t="sBook">Book on Fresha</span></a><a class="btn btn-linha wal" href="#" data-msg="prog">{{WA}}<span data-t="sAsk">Ask on WhatsApp</span></a></div></article>
    <article class="serv" data-rv><div><h3>Hair Botox</h3><p class="pt" data-t="s4b">Botox capilar</p></div><div class="preco"><b>€160</b><small data-t="s4t">2h 45min</small></div><p data-t="s4d">For frizz and volume, with soft, shiny lengths. Ritinha tells you if it's this or progressiva once she sees your hair.</p><div class="acoes"><a class="btn btn-rosa" href="https://www.fresha.com/book-now/ritinha-maos-de-chapinha-x6zvojm4/services?lid=2964828&amp;eid=5240010&amp;share=true&amp;pId=2865938" target="_blank" rel="noopener" data-track="fresha_botox"><span data-t="sBook">Book on Fresha</span></a><a class="btn btn-linha wal" href="#" data-msg="botox">{{WA}}<span data-t="sAsk">Ask on WhatsApp</span></a></div></article>
    <article class="serv" data-rv><div><h3>Cronograma Capilar</h3><p class="pt" data-t="s5b">Hair care plan</p></div><div class="preco"><b>€150</b><small data-t="s5t">1h</small></div><p data-t="s5d">The Brazilian routine of hydration, nutrition and reconstruction, planned for your hair. "She helped me understand the right cronograma for my hair", wrote a client on Fresha.</p><div class="acoes"><a class="btn btn-rosa" href="https://www.fresha.com/book-now/ritinha-maos-de-chapinha-x6zvojm4/services?lid=2964828&amp;eid=5240010&amp;share=true&amp;pId=2865938" target="_blank" rel="noopener" data-track="fresha_crono"><span data-t="sBook">Book on Fresha</span></a><a class="btn btn-linha wal" href="#" data-msg="crono">{{WA}}<span data-t="sAsk">Ask on WhatsApp</span></a></div></article>
-   <article class="serv" data-rv><div><h3 data-t="s6">Colour</h3><p class="pt" data-t="s6b">Red, copper and more</p></div><div class="preco"><b data-t="s6p">Ask</b><small data-t="s6t">price after a photo</small></div><p data-t="s6d">"Behind a vibrant, even colour full of shine there is technique, knowledge and a lot of patience." Send a photo of your hair and the colour you want.</p><div class="acoes"><a class="btn btn-rosa wal" href="#" data-msg="cor">{{WA}}<span data-t="s6a">Send a photo on WhatsApp</span></a></div></article>
+   <article class="serv" data-rv><div><h3 data-t="s6">Colour</h3><p class="pt" data-t="s6b">Red, copper and more</p></div><div class="preco"><b data-t="s6p">Ask</b><small data-t="s6t">price after a photo</small></div><p data-t="s6d">"Behind a vibrant, even colour full of shine there is technique, knowledge and a lot of patience." Send a photo of your hair and the colour you want.</p><div class="acoes"><a class="btn btn-wa wal" href="#" data-msg="cor">{{WA}}<span data-t="s6a">Send a photo on WhatsApp</span></a></div></article>
   </div>
+  <p class="prova"><span class="est" aria-hidden="true">★★★★★</span><span><b>5.0</b> <span data-t="pv2">from 118 reviews on Fresha, every one with five stars.</span></span></p>
   <p class="fonte" data-t="s7">Prices from fresha.com, checked on 30 November 2026.</p>
 
-  <div class="cem">
-   <div class="ft brilho" data-rv><img src="img/depois-volume.jpg" width="563" height="704" alt="A client with straight, shiny hair next to Ritinha" loading="lazy" data-ta="aCem"></div>
-   <div>
+  <div class="cem" id="p101">
+   <div class="cem-cab">
     <p class="olho" data-rv data-t="p0">Progressiva 101</p>
     <h3 data-rv style="font-size:clamp(28px,3.4vw,40px)" data-t="p1">Never had a progressiva?</h3>
-    <p class="lead" data-rv data-t="p2">It's Brazil's long-lasting straightening. Here is what happens in Ritinha's chair, as you can see in her reels.</p>
+    <p class="lead" data-rv data-t="p2">It's Brazil's long-lasting straightening. Scroll down and watch a strand go through Ritinha's chair, as you can see in her reels.</p>
+   </div>
+   <div class="cem-corpo">
+    <div class="m101" aria-hidden="true"><div class="m101-p"><div class="m101-in">
+     <div class="m1c m1-onda"><div class="m1i">{{M101_ONDA}}</div></div>
+     <div class="m1c m1-creme"><div class="m1i"><div class="m1c m1-creme2"><div class="m1i">{{M101_CREME}}</div></div></div></div>
+     <div class="m1c m1-liso"><div class="m1i">{{M101_LISO}}</div></div>
+     <span class="m1-gota" style="--gx:30%">{{GOTA_AGUA}}</span><span class="m1-gota" style="--gx:52%">{{GOTA_AGUA}}</span><span class="m1-gota" style="--gx:70%">{{GOTA_AGUA}}</span>
+     <span class="m1-luz"></span>
+     <span class="m1-pincel">{{PINCEL}}</span>
+     <span class="m1-ferro">{{FERRO_H}}</span>
+     <span class="m1-presa"></span>
+    </div></div></div>
     <ol class="passos-prog">
      <li data-rv><span><b data-t="p3">Wash and look</b><span data-t="p3d">She washes your hair and checks what it already has on it.</span></span></li>
      <li data-rv><span><b data-t="p4">The product goes on</b><span data-t="p4d">Section by section, from root to tips.</span></span></li>
@@ -652,10 +770,11 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
    <details class="faq"><summary data-t="fq2">My hair is bleached. Can I straighten it?</summary><p data-t="fa2">Send a photo of your lengths with your message. Bleached hair needs Ritinha to look at it first.</p></details>
    <details class="faq"><summary data-t="fq3">How long will I be there?</summary><p data-t="fa3">Progressiva and hair botox are listed at 2h 45min, cronograma capilar at 1h. Bring something to read, or just chat with her.</p></details>
   </div>
+  <div class="faq-fim"><p data-t="fq0">Another question? Ask her directly.</p><a class="btn btn-wa com-av wal" href="#" data-msg="duvida"><img class="av-b" src="img/dono-80.jpg" srcset="img/dono-160.jpg 2x" width="38" height="38" alt=""><span data-t="fqBt">Ask Ritinha</span></a></div>
  </div>
 </section>
 
-<section class="sec blush" id="antes-depois">
+<section class="sec blush" id="antes-depois" data-dock="foto">
  <div class="wrap ad">
   <div>
    <p class="olho" data-rv data-t="a0">Before and after</p>
@@ -678,7 +797,7 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
  </div>
 </section>
 
-<section class="sec rosa" id="galeria">
+<section class="sec rosa" id="galeria" data-dock="foto">
  <div class="wrap">
   <div class="cab">
    <p class="olho" data-rv data-t="g0">From Ritinha's chair</p>
@@ -700,7 +819,7 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
  </div>
 </section>
 
-<section class="sec escuro" id="ritinha">
+<section class="sec escuro" id="ritinha" data-dock="geral">
  <div class="wrap sobre">
   <div class="fotos-sobre" aria-hidden="true">
    <figure class="f1"><img src="img/rita-espelho.jpg" width="900" height="1125" alt="" loading="lazy"></figure>
@@ -722,7 +841,7 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
  </div>
 </section>
 
-<section class="sec rosa" id="avaliacoes">
+<section class="sec rosa" id="avaliacoes" data-dock="horario">
  <div class="wrap">
   <div class="cab">
    <p class="olho" data-rv data-t="v0">Reviews</p>
@@ -750,7 +869,7 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
  </div>
 </section>
 
-<section class="sec escuro" id="onde">
+<section class="sec escuro" id="onde" data-dock="onde">
  <div class="wrap onde">
   <div>
    <p class="olho" data-rv data-t="w0">Find me</p>
@@ -764,45 +883,57 @@ footer.rodape{background:var(--noite);color:var(--taupe2);padding:44px 0 40px;fo
    </ol>
    <ul class="horas" id="horas" data-rv></ul>
    <p class="fonte" data-t="w5">Opening hours from Ritinha's Fresha. Appointments only.</p>
+   <p class="prova"><span class="est" aria-hidden="true">★★★★★</span><span data-t="pv3">5.0 on Google (20 reviews) and on Fresha (118 reviews).</span></p>
    <div class="lin-onde">
-    <a class="btn btn-rosa wal" href="#" data-msg="geral">{{WA}}<span data-t="w6">Book on WhatsApp</span></a>
+    <a class="btn btn-wa com-av wal" href="#" data-msg="onde"><img class="av-b" src="img/dono-80.jpg" srcset="img/dono-160.jpg 2x" width="38" height="38" alt=""><span data-t="w6">Book on WhatsApp</span></a>
     <a class="btn btn-linha" href="https://www.google.com/maps/search/?api=1&amp;query=Ritinha+m%C3%A3os+de+chapinha+29-30+Dame+St+Dublin" target="_blank" rel="noopener" data-track="rotas">{{PIN}}<span data-t="w7">Directions</span></a>
     <a class="btn btn-linha" href="https://www.instagram.com/ritinhahairstyle/" target="_blank" rel="noopener" data-track="instagram">{{IG}}@ritinhahairstyle</a>
    </div>
    <p class="aviso" data-t="prev">Preview: this button will open Ritinha's WhatsApp once the site is live.</p>
   </div>
   <div data-rv>
-   <div class="mapa"><iframe title="Map: 29-30 Dame Street, Dublin 2" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Ritinha+m%C3%A3os+de+chapinha,+29-30+Dame+St,+Dublin&amp;output=embed"></iframe></div>
+   <div class="mapa"><div class="mapa-res"><span class="mapa-pin">{{PIN}}</span><b>29-30 Dame Street</b><span data-t="mp1">Dublin 2, between Temple Bar and Dublin Castle</span><a class="btn btn-linha" href="https://www.google.com/maps/search/?api=1&amp;query=Ritinha+m%C3%A3os+de+chapinha+29-30+Dame+St+Dublin" target="_blank" rel="noopener"><span data-t="mp2">Open in Google Maps</span></a></div><iframe title="Map: 29-30 Dame Street, Dublin 2" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Ritinha+m%C3%A3os+de+chapinha,+29-30+Dame+St,+Dublin&amp;output=embed"></iframe></div>
    <div class="estudio"><img src="img/estudio.jpg" width="1012" height="568" alt="Ritinha's chair and arched mirrors, with the window over Dame Street" loading="lazy" data-ta="aEst"></div>
   </div>
  </div>
 </section>
 
-<section class="sec fecho">
+<section class="sec fecho" id="contato" data-sem-dock>
  <div class="wrap">
   <div class="selo-g" data-rv>{{SELO_CACAU}}</div>
   <h2 data-rv data-t="z1">Ready for your mirror moment?</h2>
   <p class="lead" data-rv data-t="z2">Do the hair check or just say hello. Ritinha answers in Portuguese or English.</p>
   <div class="ctas" data-rv style="justify-content:center">
    <a class="btn btn-noite" href="#diagnostico">{{GOTA}}<span data-t="h3">Check my hair</span></a>
-   <a class="btn btn-wa wal" href="#" data-msg="geral">{{WA}}<span data-t="h4">Message on WhatsApp</span></a>
+   <a class="btn btn-wa btn-g wal" href="#" data-msg="geral"><img class="av-b" src="img/dono-80.jpg" srcset="img/dono-160.jpg 2x" width="46" height="46" alt=""><span data-t="h4">Message Ritinha</span></a>
   </div>
+  <p class="prova" data-rv><span class="est" aria-hidden="true">★★★★★</span><span><b>5.0</b> <span data-t="pv2">from 118 reviews on Fresha, every one with five stars.</span></span></p>
  </div>
 </section>
 </main>
 
 <footer class="rodape">
  <div class="wrap">
-  <span>© Ritinha Mãos de Chapinha · Rita de Cássia · Dublin</span>
-  <a href="https://www.instagram.com/ritinhahairstyle/" target="_blank" rel="noopener">Instagram</a>
-  <a href="https://www.fresha.com/a/ritinha-maos-de-chapinha-brazilian-hair-straightening-specialist-dublin-dame-street-29-30-l3btm7ud" target="_blank" rel="noopener">Fresha</a>
-  <a href="https://instagram.com/wxrtiz" target="_blank" rel="noopener">Website by Sentiero AI</a>
+  <div class="rod-topo">
+   <div class="rod-marca"><span class="selo">{{SELO_NOITE}}</span><span><b>Ritinha</b><small>Mãos de Chapinha · Rita de Cássia</small></span></div>
+   <nav class="rod-links" aria-label="Ritinha online">
+    <a href="https://www.instagram.com/ritinhahairstyle/" target="_blank" rel="noopener">{{IG}}Instagram</a>
+    <a href="https://www.fresha.com/a/ritinha-maos-de-chapinha-brazilian-hair-straightening-specialist-dublin-dame-street-29-30-l3btm7ud" target="_blank" rel="noopener">{{CAL}}Fresha</a>
+   </nav>
+  </div>
   <p class="prev" data-t="prev2">Site preview made for Ritinha Mãos de Chapinha. Photos from her Instagram and Fresha. WhatsApp buttons are in preview mode.</p>
+  <div class="rod-fim">
+   <p>&copy; 2026 Ritinha Mãos de Chapinha · 29-30 Dame St, Dublin 2</p>
+   <p class="credito">Website by <a href="https://instagram.com/wxrtiz" target="_blank" rel="noopener">Sentiero AI</a></p>
+  </div>
  </div>
 </footer>
 
-<a class="wa-flut wal" href="#" data-msg="geral" aria-label="WhatsApp">{{WA}}</a>
-<div class="mbar barra-cel"><a class="btn btn-rosa" href="#diagnostico" data-track="bar_diag">{{GOTA}}<span data-t="mb1">Hair check</span></a><a class="btn btn-wa wal" href="#" data-msg="geral">{{WA}}WhatsApp</a></div>
+<nav class="dock" aria-label="Quick contact">
+ <a class="dock-2" href="#diagnostico" data-track="dock_diag">{{GOTA}}<span data-t="mb1">Hair check</span></a>
+ <a class="dock-wa" href="#" data-wa="geral"><img class="dock-av" src="img/dono-80.jpg" srcset="img/dono-160.jpg 2x" alt="" width="42" height="42"><span><span class="dock-rot">Message Ritinha</span><small data-t="dockProva">5.0 · 118 reviews on Fresha</small></span></a>
+</nav>
+<a class="wa-flut" href="#" data-wa="geral"><img class="dock-av" src="img/dono-80.jpg" srcset="img/dono-160.jpg 2x" alt="" width="48" height="48"><span><span class="dock-rot">Message Ritinha</span><small data-t="dockProva">5.0 · 118 reviews on Fresha</small></span></a>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -830,10 +961,10 @@ function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearT
 /* ---------- idioma ---------- */
 var PT={
  n1:"Diagnóstico",n2:"Serviços",n3:"Antes e depois",n4:"Sobre a Rita",n5:"Onde estou",n6:"Galeria",n7:"Avaliações",waMenu:"Falar com a Ritinha no WhatsApp",
- h0:"Alisamento brasileiro · Dame St, Dublin 2",
+ h0:"Alisamento brasileiro",
  h1:'<span class="w">Cabelo</span> <span class="w">liso</span> <span class="w">e</span> <span class="w">com</span> <span class="w">brilho,</span> <span class="w">pelas</span> <span class="w"><em>mãos da Ritinha.</em></span>',
  h2:"Progressiva, botox capilar, cronograma capilar e cor, com a Rita de Cássia. As clientes chamam ela de Ritinha Mãos de Chapinha. Me conta como é o seu cabelo que eu te mostro por onde começar.",
- h3:"Fazer o diagnóstico",h4:"Chamar no WhatsApp",h5:"118 avaliações no Fresha",h6:"anos com cabelo, 7 em Dublin",
+ h3:"Fazer o diagnóstico",h4:"Chamar a Ritinha",waNome:"Chamar a Ritinha",dockProva:"5,0 · 118 avaliações no Fresha",pv1:"Tem cliente com ela há 5, 6 e 7 anos, como elas contam no Fresha.",pv2:"com 118 avaliações no Fresha, todas com cinco estrelas.",pv3:"5,0 no Google (20 avaliações) e no Fresha (118 avaliações).",fq0:"Ficou outra dúvida? Pergunte direto para ela.",fqBt:"Perguntar à Ritinha",mp1:"Dublin 2, entre Temple Bar e o Dublin Castle",mp2:"Abrir no Google Maps",h5:"118 avaliações no Fresha",h6:"anos com cabelo, 7 em Dublin",
  m0:"Método Alisamento Perfeito",m1:"Um bom alisamento precisa de três coisas.",m2:"É assim que a Ritinha explica no Instagram. E nenhuma das três pode falhar.",
  m3:"Um bom produto",m4:"Progressiva, alisamento orgânico e selagem, escolhidos pelo que o seu cabelo já tem.",
  m5:"Uma boa profissional",m6:"Mais de 20 anos com cabelo, desde os 15, no salão da família no Brasil. Sete desses anos em Dublin.",
@@ -859,7 +990,7 @@ var PT={
  s5b:"Hidratação, nutrição e reconstrução",s5t:"1h",s5d:"A rotina brasileira de hidratação, nutrição e reconstrução, planejada para o seu cabelo. “Me ajudou a entender um cronograma correto pro meu cabelo”, escreveu uma cliente no Fresha.",
  s6:"Cor",s6b:"Vermelho, cobre e outras",s6p:"Consulte",s6t:"preço depois da foto",s6d:"“Por trás de uma cor vibrante, uniforme e cheia de brilho existe técnica, conhecimento e muita paciência.” Mande uma foto do seu cabelo e a cor que você quer.",s6a:"Mandar foto no WhatsApp",
  s7:"Preços do fresha.com, conferidos em 30 de novembro de 2026.",
- p0:"Progressiva 101",p1:"Nunca fez progressiva?",p2:"É o alisamento brasileiro de longa duração. Isto é o que acontece na cadeira da Ritinha, como dá para ver nos reels dela.",
+ p0:"Progressiva 101",p1:"Nunca fez progressiva?",p2:"É o alisamento brasileiro de longa duração. Role a tela e veja uma mecha passar pela cadeira da Ritinha, como dá para ver nos reels dela.",
  p3:"Lavar e olhar",p3d:"Ela lava o seu cabelo e confere o que ele já tem.",p4:"O produto entra",p4d:"Mecha por mecha, da raiz às pontas.",p5:"Secar e selar",p5d:"Primeiro a escova, depois a chapinha sela, placa por placa.",p6:"Espelho",p6d:"Liso, alinhado e com brilho. Pergunte a ela como cuidar em casa.",
  fq1:"Com ou sem formol?",fa1:"Alisamento orgânico e selagem sem formol fazem parte do trabalho da Ritinha (Método Alisamento Perfeito). Diga a sua preferência no diagnóstico e ela indica o certo.",
  fq2:"Meu cabelo é descolorido. Posso alisar?",fa2:"Mande uma foto do comprimento junto com a mensagem. Cabelo descolorido precisa que a Ritinha olhe antes.",
@@ -891,15 +1022,15 @@ function setLang(l,salva){
  $$("[data-t]").forEach(function(e){var v=T(e.getAttribute("data-t"));if(v!=null)e.textContent=v});
  $$("[data-th]").forEach(function(e){var v=T(e.getAttribute("data-th"));if(v!=null)e.innerHTML=v});
  $$("[data-ta]").forEach(function(e){var v=T(e.getAttribute("data-ta"));if(v!=null)e.setAttribute("alt",v)});
- $$(".idioma button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===l?"true":"false")});
+ $$(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===l?"true":"false")});
  if(salva){try{localStorage.setItem("rit-lang",l)}catch(x){}}
- horario();diag.redesenha();
+ horario();diag.redesenha();if(window.waIdioma)window.waIdioma();
 }
 
 /* ---------- WhatsApp ---------- */
 var MSGS={
- en:{geral:"Hi Ritinha! I found your website and I'd like to ask about an appointment.",prog:"Hi Ritinha! I saw your website and I'd like to know more about the progressiva.",botox:"Hi Ritinha! I saw your website and I'd like to know more about the hair botox.",crono:"Hi Ritinha! I saw your website and I'd like to know more about the cronograma capilar.",cor:"Hi Ritinha! I saw your website and I'd like a quote for colour. I'll send you a photo of my hair and the colour I want."},
- pt:{geral:"Oi, Ritinha! Vi o seu site e queria saber sobre um horário.",prog:"Oi, Ritinha! Vi o seu site e queria saber mais sobre a progressiva.",botox:"Oi, Ritinha! Vi o seu site e queria saber mais sobre o botox capilar.",crono:"Oi, Ritinha! Vi o seu site e queria saber mais sobre o cronograma capilar.",cor:"Oi, Ritinha! Vi o seu site e queria um orçamento de cor. Vou te mandar uma foto do meu cabelo e da cor que eu quero."}
+ en:{geral:"Hi Ritinha! I found your website and I'd like to ask about an appointment.",prog:"Hi Ritinha! I saw your website and I'd like to know more about the progressiva.",botox:"Hi Ritinha! I saw your website and I'd like to know more about the hair botox.",crono:"Hi Ritinha! I saw your website and I'd like to know more about the cronograma capilar.",cor:"Hi Ritinha! I saw your website and I'd like a quote for colour. I'll send you a photo of my hair and the colour I want.",diag:"Hi Ritinha! I'm doing the hair check on your website and I have a question about my hair.",horario:"Hi Ritinha! I saw your services and prices on the website. When is your next free slot?",foto:"Hi Ritinha! I saw the before and after photos on your website. Can I send you a photo of my hair so you can tell me what fits?",onde:"Hi Ritinha! I'd like to book a time with you on Dame Street. Which days do you have free?",duvida:"Hi Ritinha! I read the questions on your website and I still have one:"},
+ pt:{geral:"Oi, Ritinha! Vi o seu site e queria saber sobre um horário.",prog:"Oi, Ritinha! Vi o seu site e queria saber mais sobre a progressiva.",botox:"Oi, Ritinha! Vi o seu site e queria saber mais sobre o botox capilar.",crono:"Oi, Ritinha! Vi o seu site e queria saber mais sobre o cronograma capilar.",cor:"Oi, Ritinha! Vi o seu site e queria um orçamento de cor. Vou te mandar uma foto do meu cabelo e da cor que eu quero.",diag:"Oi, Ritinha! Estou fazendo o diagnóstico no seu site e queria tirar uma dúvida sobre o meu cabelo.",horario:"Oi, Ritinha! Vi os serviços e preços no seu site. Qual o seu próximo horário livre?",foto:"Oi, Ritinha! Vi os antes e depois no seu site. Posso te mandar uma foto do meu cabelo para você me dizer o que combina?",onde:"Oi, Ritinha! Queria marcar um horário com você na Dame Street. Que dias você tem livres?",duvida:"Oi, Ritinha! Li as dúvidas no seu site e ainda tenho uma:"}
 };
 function abrir(t,ev){window.open(wa(t),"_blank","noopener");if(!WHATSAPP_NUMBER)toast(lang==="pt"?"Prévia: o WhatsApp abre com a mensagem pronta, ainda sem o número da Ritinha.":"Preview: WhatsApp opens with the message ready, but without Ritinha's number yet.");track("whatsapp",{origem:ev})}
 $$(".wal").forEach(function(a){a.target="_blank";a.rel="noopener";a.addEventListener("click",function(e){e.preventDefault();var k=a.getAttribute("data-msg")||"geral";abrir(MSGS[lang][k]||MSGS[lang].geral,k)})});
@@ -923,22 +1054,50 @@ $$("[data-track]").forEach(function(a){a.addEventListener("click",function(){tra
 })();
 
 /* ---------- reveal ---------- */
-var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"}):null;
-$$("[data-rv],.fio").forEach(function(e){if(io)io.observe(e);else e.classList.add("vis")});
+var REDUZ=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* entrada em sequência: cada [data-rv] espera os irmãos de cima (título, texto, cartões) */
+$$("[data-rv]").forEach(function(e){if(e.style.getPropertyValue("--d"))return;var i=0,s=e.previousElementSibling;while(s){if(s.hasAttribute("data-rv"))i++;s=s.previousElementSibling}if(i)e.style.setProperty("--d",Math.min(i,6)*.09+"s")});
+/* números verdadeiros contando (avaliações, anos) */
+function conta(el){var txt=el.textContent.trim(),m=txt.match(/^(\d+)([.,]\d)?(\D*)$/);if(!m||REDUZ)return;var alvo=parseFloat((m[1]+(m[2]||"")).replace(",",".")),dec=m[2]?1:0,sep=m[2]?m[2][0]:".",suf=m[3],t0=null;
+ function f(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/1300),v=alvo*(1-Math.pow(1-k,3));el.textContent=(dec?v.toFixed(1).replace(".",sep):Math.round(v))+suf;if(k<1)requestAnimationFrame(f);else el.textContent=txt}
+ el.textContent=(dec?(0).toFixed(1).replace(".",sep):"0")+suf;requestAnimationFrame(f)}
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis");if(e.target.hasAttribute("data-conta"))conta(e.target);io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"}):null;
+$$(".marcos b,.fieis b,.nota>b,.selos b").forEach(function(b){b.setAttribute("data-conta","")});
+$$("[data-rv],.fio,.brilho,[data-conta]").forEach(function(e){if(io)io.observe(e);else e.classList.add("vis")});
 
-/* ---------- WhatsApp flutuante ---------- */
-var flut=$(".wa-flut");
-function rolou(){flut.classList.toggle("on",scrollY>500)}
-addEventListener("scroll",rolou,{passive:true});rolou();
+/* ---------- WhatsApp que leva ao clique (modelo whatsapp-cta.html) ---------- */
+(function(){
+ var ROT={pt:{geral:"Chamar a Ritinha",diag:"Tirar uma dúvida",horario:"Pedir um horário",foto:"Mandar uma foto",onde:"Marcar um horário",resultado:"Mandar meu diagnóstico"},
+          en:{geral:"Message Ritinha",diag:"Ask about my hair",horario:"Ask for a slot",foto:"Send a hair photo",onde:"Book a time",resultado:"Send my hair check"}};
+ var dock=$(".dock"),fl=$(".wa-flut"),alvos=[$(".dock-wa"),fl].filter(Boolean);
+ var topo=$(".hero .ctas")||$(".hero"),chave="geral",feito=false,topoFora=false,fimVisivel=0;
+ function texto(k){return k==="resultado"?diag.msg():(MSGS[lang][k]||MSGS[lang].geral)}
+ function mostra(){var on=topoFora&&!fimVisivel;[dock,fl].forEach(function(x){if(x)x.classList.toggle("on",on)})}
+ function rotulo(k,anima){chave=k;alvos.forEach(function(a){a.setAttribute("data-wa",k);a.href=wa(texto(k));var r=$(".dock-rot",a),t=(ROT[lang]||ROT.en)[k]||ROT[lang].geral;
+  a.setAttribute("aria-label",t+" (WhatsApp)");if(r.textContent===t)return;
+  if(!anima||REDUZ){r.textContent=t;return}a.classList.add("troca");setTimeout(function(){r.textContent=t;a.classList.remove("troca")},200)})}
+ alvos.forEach(function(a){a.target="_blank";a.rel="noopener";a.addEventListener("click",function(e){e.preventDefault();var k=a.getAttribute("data-wa")||"geral";abrir(texto(k),"dock_"+k)})});
+ if(!("IntersectionObserver" in window))return;
+ if(topo)new IntersectionObserver(function(e){topoFora=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;mostra()}).observe(topo);
+ var fins=$$("[data-sem-dock],footer.rodape");
+ var ob=new IntersectionObserver(function(es){es.forEach(function(e){e.target._v=e.isIntersecting});fimVisivel=fins.filter(function(f){return f._v}).length;mostra()});
+ fins.forEach(function(f){ob.observe(f)});
+ var sec=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!feito)rotulo(e.target.getAttribute("data-dock"),true)})},{rootMargin:"-45% 0px -45% 0px"});
+ $$("[data-dock]").forEach(function(s){sec.observe(s)});
+ window.waResultado=function(){feito=true;rotulo("resultado",true);alvos.forEach(function(a){a.classList.remove("brilho2");void a.offsetWidth;a.classList.add("brilho2")})};
+ window.waIdioma=function(){rotulo(chave,false)};
+ rotulo("geral",false);
+})();
 
 /* ---------- mecha do topo: a chapinha desce e alisa conforme a rolagem ---------- */
 (function(){
  var box=$(".mecha-hero");if(!box)return;
- var fe=$(".ferro",box),cl=$("#mh-clip-liso"),co=$("#mh-clip-onda"),hero=$(".hero");
+ var fe=$(".ferro",box),lc=$(".mh-liso",box),li=$(".mh-liso>.mh-i",box),oc=$(".mh-onda",box),oi=$(".mh-onda>.mh-i",box),hero=$(".hero");
  var auto=0,alvo=.38,reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
- function aplica(p){p=Math.max(0,Math.min(1,p));var h=box.getBoundingClientRect().height,y=p*600;
-  cl.setAttribute("height",y);co.setAttribute("y",y);co.setAttribute("height",600-y);
-  box.style.setProperty("--fy",(p*h-20)+"px")}
+ function aplica(p){p=Math.max(0,Math.min(1,p));var h=box.getBoundingClientRect().height,y=p*h;
+  lc.style.transform="translateY("+(y-h)+"px)";li.style.transform="translateY("+(h-y)+"px)";
+  oc.style.transform="translateY("+y+"px)";oi.style.transform="translateY("+(-y)+"px)";
+  box.style.setProperty("--fy",(y-20)+"px")}
  function pr(){var r=hero.getBoundingClientRect();var s=Math.max(0,-r.top)/Math.max(1,r.height*.8);return Math.max(auto,Math.min(1,auto+s))}
  if(reduz){aplica(.6);return}
  aplica(0);
@@ -951,7 +1110,8 @@ addEventListener("scroll",rolou,{passive:true});rolou();
 var diag=(function(){
  var form=$("#form-diag"),passos=$$(".passo",form),atual=1,N=5;
  var bVolta=$("#d-volta"),bSegue=$("#d-segue"),res=$("#resultado"),nav=$("#nav-diag");
- var progL=$(".prog .l",form),progF=$(".prog .fe",form),progN=$("#prog-n");
+ var progL=$(".prog .l",form),progF=$(".prog .fe-t",form),progN=$("#prog-n");
+ function barra(f){progL.style.transform="scaleX("+f+")";progF.style.transform="translateX("+(f*100)+"%)"}
  var R={tipo:null,quimica:[],comp:null,obj:null,formol:null};
  var NOMES={
   en:{tipo:{frizz:"straight with frizz",ondulado:"wavy",cacheado:"curly",crespo:"coily"},quimica:{nada:"nothing, natural hair",progressiva:"straightened before",cor:"colour or dye",descoloracao:"bleach or highlights"},comp:{curto:"short (above the shoulders)",medio:"medium (shoulders to bra line)",longo:"long (middle of the back)",muito:"very long (waist or longer)"},obj:{liso:"mirror straight",volume:"less volume and frizz",tratar:"treat and repair",cor:"a new colour"},formol:{sem:"formaldehyde-free, please",tanto:"whatever works best",duvida:"not sure, I'd like you to explain"}},
@@ -968,7 +1128,7 @@ var diag=(function(){
  function valor(n){return n===1?R.tipo:n===2?(R.quimica.length?1:null):n===3?R.comp:n===4?R.obj:R.formol}
  function mostra(n){atual=n;passos.forEach(function(p){p.hidden=+p.getAttribute("data-passo")!==n});res.hidden=true;nav.hidden=false;
   bVolta.hidden=n===1;bSegue.disabled=!valor(n);
-  var tot=total(),pct=(n-1)/tot;progL.style.width=(pct*100)+"%";progF.style.left=(pct*100)+"%";progN.textContent=n+" / "+tot}
+  var tot=total(),pct=(n-1)/tot;barra(pct);progN.textContent=n+" / "+tot}
  function rolaTopo(){var t=form.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(H).getPropertyValue("--hh"))||76)-12;if(Math.abs(scrollY-t)>40)scrollTo({top:t,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
  function proximo(){var tot=total();if(atual<tot){mostra(atual+1);rolaTopo()}else resultado()}
  form.addEventListener("change",function(e){var i=e.target;if(!i.name)return;
@@ -1002,12 +1162,12 @@ var diag=(function(){
   return n}
  function resultado(){var s=SERV[R.obj]||SERV.liso,L=lang==="pt";
   passos.forEach(function(p){p.hidden=true});nav.hidden=true;res.hidden=false;
-  progL.style.width="100%";progF.style.left="100%";progN.textContent=L?"pronto":"done";
+  barra(1);progN.textContent=L?"pronto":"done";
   $("#r-serv").textContent=s[lang][0];$("#r-desc").textContent=s[lang][1];
   $("#r-preco").textContent=s.preco||(L?"Consulte":"Ask");$("#r-tempo").textContent=s.tempo||(L?"a combinar":"to confirm");
   $("#r-notas").innerHTML="";notas().forEach(function(t){var li=document.createElement("li");li.textContent=t;$("#r-notas").appendChild(li)});
   var m=msg();$("#r-msg").textContent=m;$("#r-wa").href=wa(m);
-  track("diag_fim",{servico:R.obj});rolaTopo()}
+  track("diag_fim",{servico:R.obj});rolaTopo();if(window.waResultado)window.waResultado()}
  $("#r-wa").addEventListener("click",function(e){e.preventDefault();abrir(msg(),"diagnostico")});
  /* desenho da mecha */
  var COR={nat:["#9A6A55","#5E3A2E"],cor:["#C0523A","#7A2C1F"],desc:["#7A5040","#E8C79E"],verm:["#E0283F","#8E1426"],cobre:["#C9693A","#8A3E1C"]};
@@ -1029,11 +1189,11 @@ var diag=(function(){
   svg.innerHTML=h}
  function resumo(){var N2=NOMES[lang],L=lang==="pt",partes=[];
   if(R.tipo)partes.push(N2.tipo[R.tipo]);if(R.quimica.length)partes.push(R.quimica.map(function(q){return N2.quimica[q]}).join(", "));if(R.comp)partes.push(N2.comp[R.comp].split(" (")[0]);if(R.obj)partes.push((L?"quer ":"wants ")+N2.obj[R.obj]);
-  $("#resumo").textContent=partes.length?partes.join(" · "):T("e3")}
+  var rs=$("#resumo"),nv=partes.length?partes.join(" · "):T("e3");if(rs.textContent!==nv){rs.textContent=nv;if(!REDUZ){rs.classList.remove("pulsa");void rs.offsetWidth;rs.classList.add("pulsa")}}}
  function redesenha(){pinta($("#m-hoje"),false);pinta($("#m-depois"),true);resumo();if(!res.hidden)resultado2()}
  function resultado2(){var s=SERV[R.obj]||SERV.liso,L=lang==="pt";$("#r-serv").textContent=s[lang][0];$("#r-desc").textContent=s[lang][1];$("#r-preco").textContent=s.preco||(L?"Consulte":"Ask");$("#r-tempo").textContent=s.tempo||(L?"a combinar":"to confirm");$("#r-notas").innerHTML="";notas().forEach(function(t){var li=document.createElement("li");li.textContent=t;$("#r-notas").appendChild(li)});var m=msg();$("#r-msg").textContent=m;$("#r-wa").href=wa(m);progN.textContent=L?"pronto":"done"}
  mostra(1);
- return {redesenha:redesenha}
+ return {redesenha:redesenha,msg:msg}
 })();
 
 /* ---------- antes e depois com a chapinha ---------- */
@@ -1050,6 +1210,38 @@ var diag=(function(){
   i1.onload=i2.onload=i1.onerror=i2.onerror=pronto;i1.src=p[0];i2.src=p[1];track("antes_depois_aba",{par:k})})});
  /* convite: a chapinha passa sozinha uma vez quando aparece */
  if(io&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var vi=new IntersectionObserver(function(es){if(es[0].isIntersecting){vi.disconnect();var t0=null;function an(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/1400),v=55+Math.sin(k*Math.PI*2)*30*(1-k);poe(v.toFixed(1));if(k<1)requestAnimationFrame(an);else poe(55)}requestAnimationFrame(an)}},{threshold:.5});vi.observe(box)}
+})();
+
+/* ---------- Progressiva 101: a mecha passa pela cadeira conforme a rolagem ---------- */
+(function(){
+ var box=$("#p101");if(!box)return;
+ var palco=$(".m101-in",box),ol=$(".passos-prog",box),lis=$$("li",ol);
+ var L={lc:$(".m1-liso",box),li:$(".m1-liso>.m1i",box),oc:$(".m1-onda",box),oi:$(".m1-onda>.m1i",box),cc:$(".m1-creme",box),ci:$(".m1-creme>.m1i",box),c2:$(".m1-creme2",box),c2i:$(".m1-creme2>.m1i",box),
+  fe:$(".m1-ferro",box),pi:$(".m1-pincel",box),luz:$(".m1-luz",box),gotas:$$(".m1-gota",box)};
+ function tr(el,y){el.style.transform="translateY("+y.toFixed(1)+"px)"}
+ function c01(v){return Math.max(0,Math.min(1,v))}
+ function ativa(i){lis.forEach(function(li,j){li.classList.toggle("ativo",j===i)})}
+ lis.forEach(function(li,i){li.addEventListener("click",function(){var r=ol.getBoundingClientRect(),alvo=innerHeight*.55-((i+.7)/4)*r.height;scrollBy({top:r.top-alvo,behavior:REDUZ?"auto":"smooth"})})});
+ if(REDUZ){ativa(3);return}
+ function pinta(){
+  var r=ol.getBoundingClientRect(),p=c01((innerHeight*.55-r.top)/Math.max(1,r.height));
+  var H=palco.getBoundingClientRect().height,W=palco.getBoundingClientRect().width;
+  var s1=c01(p/.25),s2=c01((p-.25)/.25),s3=c01((p-.5)/.25),s4=c01((p-.75)/.25);
+  var y0=H*18/480,yP=y0+(H*452/480)*s2,yF=y0+(H*452/480)*s3;
+  /* lisa acima da chapinha, ondulada abaixo */
+  tr(L.lc,yF-H);tr(L.li,H-yF);tr(L.oc,yF);tr(L.oi,-yF);
+  /* produto: da raiz até o pincel, e some onde a chapinha já passou */
+  tr(L.cc,yP-H);tr(L.ci,H-yP);tr(L.c2,yF);tr(L.c2i,-yF);
+  var fh=W*1.04*40/150;tr(L.fe,yF-fh/2);L.fe.style.opacity=s3>0&&s4<.5?1:0;
+  var ph=W*.8*40/120;tr(L.pi,yP-ph/2);L.pi.style.opacity=s2>0&&s2<1?1:0;
+  L.gotas.forEach(function(g,j){var k=c01(s1*1.5-j*.22);tr(g,-30+k*H*.62);g.style.opacity=k>0&&k<1?(k<.85?1:(1-k)/.15):0});
+  tr(L.luz,-H*.2+s4*H*1.2);L.luz.style.opacity=s4>0&&s4<1?1:0;
+  ativa(p<.25?0:p<.5?1:p<.75?2:3)}
+ var pend=false;function pede(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;pinta()})}
+ var perto=false;
+ if("IntersectionObserver" in window)new IntersectionObserver(function(e){perto=e[0].isIntersecting;if(perto)pede()},{rootMargin:"200px 0px"}).observe(box);
+ addEventListener("scroll",function(){if(perto)pede()},{passive:true});addEventListener("resize",pede);
+ pinta();
 })();
 
 /* ---------- carrosséis ---------- */
@@ -1071,7 +1263,7 @@ function horario(){var a=agora(),L=lang==="pt",st=$("#status"),txt=$("#status-t"
  if(aberto)txt.textContent=(L?"Atendendo agora, até ":"Open now, until ")+hm(hz[1]);
  else{var k=a.dia,prox=null,quando="";
   if(hz&&a.min<hz[0]){prox=hz;quando=L?"hoje":"today"}
-  else for(var i=1;i<=7;i++){var dd=(a.dia+i)%7;if(HORAS[dd]){prox=HORAS[dd];quando=i===1?(L?"amanhã":"tomorrow"):DIAS[lang][dd];break}}
+  else for(var i=1;i<=7;i++){var dd=(a.dia+i)%7;if(HORAS[dd]){prox=HORAS[dd];quando=i===1?(L?"amanhã":"tomorrow"):(L?DIAS.pt[dd].toLowerCase():DIAS.en[dd]);break}}
   txt.textContent=(L?"Fechado agora · abre ":"Closed now · opens ")+quando+(L?" às ":" at ")+hm(prox[0])}
  st.classList.toggle("aberto",!!aberto);
  ul.innerHTML="";for(var d=0;d<7;d++){var li=document.createElement("li"),h=HORAS[d];li.innerHTML="<span></span><span></span>";li.firstChild.textContent=DIAS[lang][d];li.lastChild.textContent=h?hm(h[0])+" – "+hm(h[1]):(L?"Fechado":"Closed");if(d===a.dia){li.className="hoje";li.firstChild.setAttribute("data-hoje",L?"hoje":"today")}ul.appendChild(li)}
@@ -1080,7 +1272,7 @@ function horario(){var a=agora(),L=lang==="pt",st=$("#status"),txt=$("#status-t"
 /* ---------- idioma inicial ---------- */
 var l0="en";try{var sv=localStorage.getItem("rit-lang");if(sv)l0=sv;else if(/^pt/i.test(navigator.language||""))l0="pt"}catch(x){}
 var qp=new URLSearchParams(location.search).get("lang");if(qp==="pt"||qp==="en")l0=qp;
-$$(".idioma button").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"),true);atualizaHrefs();track("idioma",{lang:lang})})});
+$$(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"),true);atualizaHrefs();track("idioma",{lang:lang})})});
 setLang(l0,false);atualizaHrefs();
 })();
 </script>
