@@ -21,4 +21,5 @@ python3 assets-src/make_og.py   # og-image.jpg (1200x630)
 - `rita-chapinhas.jpg`: post do Instagram de 17/09/2026.
 - Fresha da Ritinha (galeria e portfólio): `antes-volume`, `depois-volume` (mesma cliente), `profissional`, `g-cobre-riso`, `g-preto-ondas`, `g-cobre-costas`, `g-iluminado` (foto de avaliação), `rita-espelho`, `rita-cliente`, `rita-ruiva`, `estudio`.
 - Quadros dos reels dela: `antes-cobre` e `depois-cobre` (15/10/2026), `produto` (28/05/2026), `chapinha-lizze` (30/06/2026), `g-vermelho` (09/06/2026), `g-chanel` (28/05/2026), `g-preto-longo` (22/01/2026), `g-castanho` (collab com @anabeasalgado, 19/11/2025).
+- `dono-80.jpg` e `dono-160.jpg` (rosto nos botões de WhatsApp): recorte da `rita-chapinhas.jpg`.
 - Nenhuma foto com criança.
